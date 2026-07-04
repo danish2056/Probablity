@@ -1,26 +1,101 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fcfcfb;
+  --foreground: #111111;
+  --card: #ffffff;
+  --card-foreground: #111111;
+  --border: #e4e4e0;
+  --ring: #1d4ed8;
+  --accent: #f4f4f0;
+  --accent-foreground: #111111;
+  --muted: #70706e;
+  --muted-foreground: #70706e;
+
+  /* Indicator Colors */
+  --brand-primary: #1d4ed8;
+  --brand-primary-hover: #1e40af;
+  --brand-up: #0f766e; /* high contrast teal/emerald */
+  --brand-down: #be123c; /* high contrast deep red/crimson */
+  --brand-flat: #4b5563;
 }
 
-@theme inline {
+.dark {
+  --background: #111111;
+  --foreground: #f5f5f4;
+  --card: #18181b;
+  --card-foreground: #f5f5f4;
+  --border: #27272a;
+  --ring: #3b82f6;
+  --accent: #27272a;
+  --accent-foreground: #f5f5f4;
+  --muted: #a1a1aa;
+  --muted-foreground: #a1a1aa;
+
+  /* Indicator Colors */
+  --brand-primary: #3b82f6;
+  --brand-primary-hover: #60a5fa;
+  --brand-up: #10b981;
+  --brand-down: #f43f5e;
+  --brand-flat: #9ca3af;
+}
+
+@theme {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  /* Custom Brand Tokens */
+  --color-primary: var(--brand-primary);
+  --color-primary-hover: var(--brand-primary-hover);
+  --color-up: var(--brand-up);
+  --color-down: var(--brand-down);
+  --color-flat: var(--brand-flat);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
+/* Base Styles */
+html, body {
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  min-height: 100vh;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
+/* Accessibility Focus States */
+*:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* Subtle transitions for buttons and inputs */
+button, input, select {
+  transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
 }
